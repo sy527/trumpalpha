@@ -1,0 +1,209 @@
+{% extends "_base.html" %}
+
+{% block main %}
+<section class="hero">
+  <div class="kicker">Event-study tracker · {{ meta.window_start }} → {{ meta.window_end }}</div>
+  <h1>Which stocks actually react to Trump?</h1>
+  <p class="lede">
+    Every Trump tariff action, Truth Social post, Powell attack, and FOMC decision since late 2023,
+    tagged with direction and category, run against {{ meta.n_stocks }} stocks. Output: which stocks move
+    most reliably on which kind of news — with t-stats, not vibes.
+  </p>
+
+  <div class="statgrid">
+    <div class="stat">
+      <div class="label">Long Trump-basket</div>
+      <div class="value pos">+{{ '%.1f' % long_final }}%</div>
+      <div class="sub">{{ n_longs }} stocks · cum since {{ meta.window_start }}</div>
+    </div>
+    <div class="stat">
+      <div class="label">Excess vs SPY</div>
+      <div class="value {% if excess_long > 0 %}pos{% else %}neg{% endif %}">
+        {{ '%+.1f' % excess_long }}%
+      </div>
+      <div class="sub">SPY: {{ '%+.1f' % spy_final }}%</div>
+    </div>
+    <div class="stat">
+      <div class="label">Long/short</div>
+      <div class="value {% if long_short_final > 0 %}pos{% else %}neg{% endif %}">
+        {{ '%+.1f' % long_short_final }}%
+      </div>
+      <div class="sub">Long winners − short hedges</div>
+    </div>
+    <div class="stat">
+      <div class="label">Events tracked</div>
+      <div class="value">{{ n_events }}</div>
+      <div class="sub">{{ n_signed }} directionally signed</div>
+    </div>
+  </div>
+</section>
+
+<h2>Cumulative basket performance vs SPY</h2>
+<div class="card">
+  <div id="chart-basket" class="chart chart-tall"></div>
+  <p class="muted" style="margin-top: 8px;">
+    <strong>Long basket</strong>: top {{ n_longs }} stocks by t-stat &gt; 1.5 across all signed events.
+    <strong>Short basket</strong>: bottom {{ n_shorts }} (hedges that rally on Trump-negative days).
+    Both equal-weighted, daily-rebalanced.
+  </p>
+</div>
+
+<h2>Top Trump-positive stocks</h2>
+<p class="dim">Stocks that rise when Trump-positive events hit and fall on negative ones. Signed abnormal return, all 46 signed events.</p>
+<div class="card tight">
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Ticker</th>
+        <th class="num">Signed AR %</th>
+        <th class="num">t-stat</th>
+        <th class="num">Tariff AR</th>
+        <th class="num">TS post AR</th>
+        <th class="num">Powell AR</th>
+        <th class="num">FOMC AR</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in rankings["ALL"]["winners"][:12] %}
+      <tr>
+        <td class="ticker">{{ s.ticker }}</td>
+        <td class="num pos">{{ fmt_num(s.ALL_AR, 2, True) }}</td>
+        <td class="num {{ sig_class(s.ALL_t) }}">{{ fmt_num(s.ALL_t, 2) }}</td>
+        <td class="num">{{ fmt_num(s.tariff_AR, 2, True) }}</td>
+        <td class="num">{{ fmt_num(s.truth_social_AR, 2, True) }}</td>
+        <td class="num">{{ fmt_num(s.powell_AR, 2, True) }}</td>
+        <td class="num">{{ fmt_num(s.fomc_AR, 2, True) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Top Trump-negative stocks (anti-Trump hedges)</h2>
+<p class="dim">Stocks that rally on Trump-negative events (risk-off, tariff-fears, Powell-firing-fears). The hedge basket.</p>
+<div class="card tight">
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Ticker</th>
+        <th class="num">Signed AR %</th>
+        <th class="num">t-stat</th>
+        <th class="num">Tariff AR</th>
+        <th class="num">TS post AR</th>
+        <th class="num">Powell AR</th>
+        <th class="num">FOMC AR</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in rankings["ALL"]["losers"][:12] %}
+      <tr>
+        <td class="ticker">{{ s.ticker }}</td>
+        <td class="num neg">{{ fmt_num(s.ALL_AR, 2, True) }}</td>
+        <td class="num {{ sig_class(s.ALL_t) }}">{{ fmt_num(s.ALL_t, 2) }}</td>
+        <td class="num">{{ fmt_num(s.tariff_AR, 2, True) }}</td>
+        <td class="num">{{ fmt_num(s.truth_social_AR, 2, True) }}</td>
+        <td class="num">{{ fmt_num(s.powell_AR, 2, True) }}</td>
+        <td class="num">{{ fmt_num(s.fomc_AR, 2, True) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Theme basket × event category</h2>
+<p class="dim">Mean signed abnormal return per event, by theme basket and event category. Green = basket moved with the expected Trump-trade direction.</p>
+<div class="card">
+  <div id="chart-heatmap" class="chart chart-tall"></div>
+</div>
+
+<h2>Recent events</h2>
+<div class="card tight">
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Sign</th>
+        <th>SPY %</th>
+        <th>Event</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in events_recent %}
+      <tr>
+        <td>{{ e.trading_day }}</td>
+        <td><span class="tag cat-{{ e.category }}">{{ e.category }}</span></td>
+        <td>
+          {% if e.sign == 1 %}<span class="tag pos">+</span>
+          {% elif e.sign == -1 %}<span class="tag neg">−</span>
+          {% else %}<span class="tag neut">0</span>{% endif %}
+        </td>
+        <td class="num {% if e['spy_return_%'] and e['spy_return_%'] > 0 %}pos{% elif e['spy_return_%'] and e['spy_return_%'] < 0 %}neg{% endif %}">
+          {{ fmt_num(e['spy_return_%'], 2, True) }}
+        </td>
+        <td>{{ e.label }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div style="margin-top: 14px;"><a href="events.html">See all {{ n_events }} events →</a></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const basket = {{ basket | tojson }};
+const cats = {{ categories | tojson }};
+
+// --- Basket performance chart ---
+Plotly.newPlot('chart-basket', [
+  {
+    x: basket.dates, y: basket.long_only_pct,
+    type: 'scatter', mode: 'lines',
+    name: 'Long Trump-basket', line: { color: PALETTE.pos, width: 2.5 },
+  },
+  {
+    x: basket.dates, y: basket.spy_pct,
+    type: 'scatter', mode: 'lines',
+    name: 'SPY', line: { color: PALETTE.neut, width: 2, dash: 'dot' },
+  },
+  {
+    x: basket.dates, y: basket.short_only_pct,
+    type: 'scatter', mode: 'lines',
+    name: 'Short (hedge) basket', line: { color: PALETTE.neg, width: 1.5 },
+  },
+  {
+    x: basket.dates, y: basket.long_short_pct,
+    type: 'scatter', mode: 'lines',
+    name: 'Long − short', line: { color: PALETTE.accent, width: 2 },
+  },
+], {
+  ...PLOT_LAYOUT,
+  yaxis: { ...PLOT_LAYOUT.yaxis, title: 'Cumulative return %' },
+  xaxis: { ...PLOT_LAYOUT.xaxis, title: '' },
+  hovermode: 'x unified',
+}, PLOT_CONFIG);
+
+// --- Heatmap ---
+const themeKeys = Object.keys(cats);
+const catKeys = ['tariff', 'truth_social', 'powell', 'fomc', 'political', 'legal'];
+const z = [], yLabels = [];
+themeKeys.forEach(k => {
+  const row = catKeys.map(c => cats[k].by_category[c] ? cats[k].by_category[c].mean_AR : null);
+  z.push(row);
+  yLabels.push(cats[k].label);
+});
+Plotly.newPlot('chart-heatmap', [{
+  z: z, x: catKeys, y: yLabels,
+  type: 'heatmap',
+  colorscale: [[0,'#7f1d1d'],[0.35,'#1f2937'],[0.5,'#161d2b'],[0.65,'#1f2937'],[1,'#166534']],
+  zmid: 0,
+  hovertemplate: '<b>%{y}</b><br>%{x}: %{z:+.2f}%<extra></extra>',
+  colorbar: { title: 'AR %', tickfont: { color: '#9ca3af' }, len: 0.7 },
+}], {
+  ...PLOT_LAYOUT,
+  margin: { l: 240, r: 60, t: 20, b: 60 },
+  yaxis: { ...PLOT_LAYOUT.yaxis, autorange: 'reversed' },
+}, PLOT_CONFIG);
+</script>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "_base.html" %}
+
+{% block main %}
+<h1>Event categories</h1>
+<p class="dim">
+  The same stock can react very differently to a tariff EO versus a Powell attack versus an FOMC cut.
+  This page splits the analysis by event category so you can see which baskets move on which kinds of news.
+</p>
+
+{% set cat_descs = {
+  "tariff":       ("Tariff actions", "Hard policy: EO signings, implementations, deals, escalations.", 15),
+  "truth_social": ("Truth Social posts", "Trump's own social-media posts that moved markets — tariff threats, walk-backs, 'BE COOL', etc.", 12),
+  "powell":       ("Powell / Fed independence", "Trump attacking or backing off attacks on Fed Chair Powell.", 6),
+  "fomc":         ("FOMC decisions", "Rate decisions and press conferences.", 12),
+  "political":    ("Political", "Campaign events, debates, election, inauguration.", 10),
+  "legal":        ("Legal", "Trials, indictments, convictions, SCOTUS arguments.", 3),
+} %}
+
+{% for cat, (label, desc, _) in cat_descs.items() %}
+<h2>{{ label }}</h2>
+<p class="dim">{{ desc }}</p>
+
+<div class="row">
+  <div class="col card tight">
+    <h3>Top movers (with the expected direction)</h3>
+    <table class="data">
+      <thead><tr><th>Ticker</th><th class="num">AR %</th><th class="num">t-stat</th></tr></thead>
+      <tbody>
+        {% set ar_key = cat + '_AR' %}
+        {% set t_key = cat + '_t' %}
+        {% set sorted_stocks = rankings.get(cat, {}).get('winners', []) %}
+        {% if sorted_stocks %}
+          {% for s in sorted_stocks[:10] %}
+          <tr>
+            <td class="ticker">{{ s.ticker }}</td>
+            <td class="num pos">{{ fmt_num(s[ar_key], 2, True) }}</td>
+            <td class="num {{ sig_class(s[t_key]) }}">{{ fmt_num(s[t_key], 2) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="3" class="dim">No signed events in this category.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col card tight">
+    <h3>Top hedges (rally against expected direction)</h3>
+    <table class="data">
+      <thead><tr><th>Ticker</th><th class="num">AR %</th><th class="num">t-stat</th></tr></thead>
+      <tbody>
+        {% set sorted_stocks = rankings.get(cat, {}).get('losers', []) %}
+        {% if sorted_stocks %}
+          {% for s in sorted_stocks[:10] %}
+          <tr>
+            <td class="ticker">{{ s.ticker }}</td>
+            <td class="num neg">{{ fmt_num(s[ar_key], 2, True) }}</td>
+            <td class="num {{ sig_class(s[t_key]) }}">{{ fmt_num(s[t_key], 2) }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="3" class="dim">No signed events in this category.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endfor %}
+
+<h2>Theme basket × category heatmap</h2>
+<div class="card">
+  <div id="chart-heatmap" class="chart chart-tall"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cats = {{ categories | tojson }};
+const themeKeys = Object.keys(cats);
+const catKeys = ['tariff', 'truth_social', 'powell', 'fomc', 'political', 'legal'];
+const z = [], yLabels = [];
+themeKeys.forEach(k => {
+  const row = catKeys.map(c => cats[k].by_category[c] ? cats[k].by_category[c].mean_AR : null);
+  z.push(row);
+  yLabels.push(cats[k].label);
+});
+Plotly.newPlot('chart-heatmap', [{
+  z: z, x: catKeys, y: yLabels,
+  type: 'heatmap',
+  colorscale: [[0,'#7f1d1d'],[0.35,'#1f2937'],[0.5,'#161d2b'],[0.65,'#1f2937'],[1,'#166534']],
+  zmid: 0,
+  hovertemplate: '<b>%{y}</b><br>%{x}: %{z:+.2f}%<extra></extra>',
+  colorbar: { title: 'AR %', tickfont: { color: '#9ca3af' }, len: 0.7 },
+}], {
+  ...PLOT_LAYOUT,
+  margin: { l: 260, r: 60, t: 20, b: 60 },
+  yaxis: { ...PLOT_LAYOUT.yaxis, autorange: 'reversed' },
+}, PLOT_CONFIG);
+</script>
+{% endblock %}

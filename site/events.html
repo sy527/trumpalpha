@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — Trump Alpha</title>
+  <meta name="description" content="Event-study tracker: which stocks react to Trump tariffs, Truth Social posts, Powell attacks, and FOMC decisions. Free, open methodology, t-stats included.">
+  <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <div class="brand"><span class="dot">●</span> trumpalpha</div>
+      <nav class="main">
+        <a href="index.html"        class="">Overview</a>
+        <a href="categories.html"   class="">Categories</a>
+        <a href="stocks.html"       class="">Stocks</a>
+        <a href="events.html"       class="active">Events</a>
+        <a href="methodology.html"  class="">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<h1>Trump-event timeline</h1>
+<p class="dim">All 58 events, 46 with a directional read. Click any column to sort.</p>
+
+<div class="card tight">
+  <table id="tbl" class="data" style="width: 100%;">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Trading day</th>
+        <th>Category</th>
+        <th>Sign</th>
+        <th class="num">SPY %</th>
+        <th>Event</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2026-04-29</td>
+        <td>2026-04-29</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num neg"
+            data-order="-0.02">
+          -0.02
+        </td>
+        <td>Apr 2026 FOMC decision</td>
+      </tr>
+      <tr>
+        <td>2026-03-18</td>
+        <td>2026-03-18</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num neg"
+            data-order="-1.4">
+          -1.40
+        </td>
+        <td>Mar 2026 FOMC decision</td>
+      </tr>
+      <tr>
+        <td>2026-01-28</td>
+        <td>2026-01-28</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num neg"
+            data-order="-0.01">
+          -0.01
+        </td>
+        <td>Jan 2026 FOMC decision</td>
+      </tr>
+      <tr>
+        <td>2025-12-10</td>
+        <td>2025-12-10</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num pos"
+            data-order="0.66">
+          +0.66
+        </td>
+        <td>Dec FOMC decision</td>
+      </tr>
+      <tr>
+        <td>2025-11-10</td>
+        <td>2025-11-10</td>
+        <td><span class="tag cat-legal">legal</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num pos"
+            data-order="1.56">
+          +1.56
+        </td>
+        <td>SCOTUS IEEPA tariff arguments</td>
+      </tr>
+      <tr>
+        <td>2025-10-29</td>
+        <td>2025-10-29</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="0.05">
+          +0.05
+        </td>
+        <td>Oct FOMC - second cut 25bps</td>
+      </tr>
+      <tr>
+        <td>2025-10-27</td>
+        <td>2025-10-27</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="1.18">
+          +1.18
+        </td>
+        <td>China trade truce / framework</td>
+      </tr>
+      <tr>
+        <td>2025-10-10</td>
+        <td>2025-10-10</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-2.7">
+          -2.70
+        </td>
+        <td>100% China tariff threat TS post</td>
+      </tr>
+      <tr>
+        <td>2025-09-17</td>
+        <td>2025-09-17</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.12">
+          -0.12
+        </td>
+        <td>Sep FOMC - FIRST CUT 25bps</td>
+      </tr>
+      <tr>
+        <td>2025-08-22</td>
+        <td>2025-08-22</td>
+        <td><span class="tag cat-powell">powell</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="1.54">
+          +1.54
+        </td>
+        <td>Powell Jackson Hole dovish pivot</td>
+      </tr>
+      <tr>
+        <td>2025-08-06</td>
+        <td>2025-08-06</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.77">
+          +0.77
+        </td>
+        <td>India 50% tariff TS post</td>
+      </tr>
+      <tr>
+        <td>2025-08-01</td>
+        <td>2025-08-01</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-1.64">
+          -1.64
+        </td>
+        <td>New tariff rates effective globally</td>
+      </tr>
+      <tr>
+        <td>2025-07-30</td>
+        <td>2025-07-30</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num neg"
+            data-order="-0.13">
+          -0.13
+        </td>
+        <td>Jul FOMC hold - dovish dissent</td>
+      </tr>
+      <tr>
+        <td>2025-07-17</td>
+        <td>2025-07-17</td>
+        <td><span class="tag cat-powell">powell</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="0.61">
+          +0.61
+        </td>
+        <td>Trump denies Powell firing plan</td>
+      </tr>
+      <tr>
+        <td>2025-07-16</td>
+        <td>2025-07-16</td>
+        <td><span class="tag cat-powell">powell</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.33">
+          +0.33
+        </td>
+        <td>Reports Trump drafted Powell firing letter</td>
+      </tr>
+      <tr>
+        <td>2025-07-09</td>
+        <td>2025-07-09</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.6">
+          +0.60
+        </td>
+        <td>Reciprocal deadline; new letters</td>
+      </tr>
+      <tr>
+        <td>2025-07-07</td>
+        <td>2025-07-07</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.75">
+          -0.75
+        </td>
+        <td>Tariff letters to 14 countries TS posts</td>
+      </tr>
+      <tr>
+        <td>2025-06-18</td>
+        <td>2025-06-18</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num neg"
+            data-order="-0.02">
+          -0.02
+        </td>
+        <td>Jun FOMC hold - dot plot 2 cuts</td>
+      </tr>
+      <tr>
+        <td>2025-06-04</td>
+        <td>2025-06-04</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.03">
+          -0.03
+        </td>
+        <td>Steel/Al doubled to 50%</td>
+      </tr>
+      <tr>
+        <td>2025-05-25</td>
+        <td>2025-05-27</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="2.08">
+          +2.08
+        </td>
+        <td>EU 50% paused to Jul 9 TS post</td>
+      </tr>
+      <tr>
+        <td>2025-05-23</td>
+        <td>2025-05-23</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.68">
+          -0.68
+        </td>
+        <td>50% EU tariff threat TS post</td>
+      </tr>
+      <tr>
+        <td>2025-05-12</td>
+        <td>2025-05-12</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="3.3">
+          +3.30
+        </td>
+        <td>US-China 90-day truce</td>
+      </tr>
+      <tr>
+        <td>2025-05-07</td>
+        <td>2025-05-07</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num pos"
+            data-order="0.42">
+          +0.42
+        </td>
+        <td>May FOMC hold</td>
+      </tr>
+      <tr>
+        <td>2025-04-22</td>
+        <td>2025-04-22</td>
+        <td><span class="tag cat-powell">powell</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="2.6">
+          +2.60
+        </td>
+        <td>Trump walks back: &#39;no intention to fire&#39;</td>
+      </tr>
+      <tr>
+        <td>2025-04-21</td>
+        <td>2025-04-21</td>
+        <td><span class="tag cat-powell">powell</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-2.38">
+          -2.38
+        </td>
+        <td>Trump renews Powell attacks; gold rips</td>
+      </tr>
+      <tr>
+        <td>2025-04-17</td>
+        <td>2025-04-17</td>
+        <td><span class="tag cat-powell">powell</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.14">
+          +0.14
+        </td>
+        <td>Trump: &#39;Powell termination cannot come fast enough&#39;</td>
+      </tr>
+      <tr>
+        <td>2025-04-10</td>
+        <td>2025-04-10</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-4.38">
+          -4.38
+        </td>
+        <td>China tariffs escalated to 145%</td>
+      </tr>
+      <tr>
+        <td>2025-04-09</td>
+        <td>2025-04-09</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="10.5">
+          +10.50
+        </td>
+        <td>90-day tariff pause - historic 1-day rally</td>
+      </tr>
+      <tr>
+        <td>2025-04-08</td>
+        <td>2025-04-08</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num neg"
+            data-order="-1.57">
+          -1.57
+        </td>
+        <td>&#39;BE COOL!&#39; / &#39;GREAT TIME TO BUY DJT&#39; TS post</td>
+      </tr>
+      <tr>
+        <td>2025-04-07</td>
+        <td>2025-04-07</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.18">
+          -0.18
+        </td>
+        <td>Continued tariff selloff</td>
+      </tr>
+      <tr>
+        <td>2025-04-04</td>
+        <td>2025-04-04</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-5.85">
+          -5.85
+        </td>
+        <td>China retaliates 34%</td>
+      </tr>
+      <tr>
+        <td>2025-04-03</td>
+        <td>2025-04-03</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-4.93">
+          -4.93
+        </td>
+        <td>Tariff selloff continues</td>
+      </tr>
+      <tr>
+        <td>2025-04-02</td>
+        <td>2025-04-02</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.63">
+          +0.63
+        </td>
+        <td>Liberation Day reciprocal tariffs</td>
+      </tr>
+      <tr>
+        <td>2025-03-19</td>
+        <td>2025-03-19</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num pos"
+            data-order="1.09">
+          +1.09
+        </td>
+        <td>Mar FOMC hold - slower QT</td>
+      </tr>
+      <tr>
+        <td>2025-03-12</td>
+        <td>2025-03-12</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.53">
+          +0.53
+        </td>
+        <td>Steel/Al effective; EU retaliates</td>
+      </tr>
+      <tr>
+        <td>2025-03-11</td>
+        <td>2025-03-11</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.83">
+          -0.83
+        </td>
+        <td>Doubled Canadian steel TS post</td>
+      </tr>
+      <tr>
+        <td>2025-03-06</td>
+        <td>2025-03-06</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num neg"
+            data-order="-1.78">
+          -1.78
+        </td>
+        <td>USMCA goods exempted</td>
+      </tr>
+      <tr>
+        <td>2025-03-04</td>
+        <td>2025-03-04</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-1.18">
+          -1.18
+        </td>
+        <td>MX/CA tariffs effective</td>
+      </tr>
+      <tr>
+        <td>2025-02-13</td>
+        <td>2025-02-13</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="1.06">
+          +1.06
+        </td>
+        <td>Reciprocal tariff EO TS post</td>
+      </tr>
+      <tr>
+        <td>2025-02-10</td>
+        <td>2025-02-10</td>
+        <td><span class="tag cat-tariff">tariff</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.68">
+          +0.68
+        </td>
+        <td>Steel/aluminum 25% announcement</td>
+      </tr>
+      <tr>
+        <td>2025-02-04</td>
+        <td>2025-02-04</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="0.67">
+          +0.67
+        </td>
+        <td>MX/CA tariffs paused 30 days TS post</td>
+      </tr>
+      <tr>
+        <td>2025-02-01</td>
+        <td>2025-02-03</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.67">
+          -0.67
+        </td>
+        <td>TS post: tariffs on MX/CA/CN announced</td>
+      </tr>
+      <tr>
+        <td>2025-01-29</td>
+        <td>2025-01-29</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.45">
+          -0.45
+        </td>
+        <td>Jan FOMC hold - hawkish hold</td>
+      </tr>
+      <tr>
+        <td>2025-01-20</td>
+        <td>2025-01-21</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="0.92">
+          +0.92
+        </td>
+        <td>Inauguration</td>
+      </tr>
+      <tr>
+        <td>2024-12-18</td>
+        <td>2024-12-18</td>
+        <td><span class="tag cat-fomc">fomc</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num neg"
+            data-order="-2.98">
+          -2.98
+        </td>
+        <td>Hawkish cut - fewer 2025 cuts signaled</td>
+      </tr>
+      <tr>
+        <td>2024-11-30</td>
+        <td>2024-12-02</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.18">
+          +0.18
+        </td>
+        <td>BRICS 100% tariff threat TS post</td>
+      </tr>
+      <tr>
+        <td>2024-11-25</td>
+        <td>2024-11-25</td>
+        <td><span class="tag cat-truth_social">truth_social</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.34">
+          +0.34
+        </td>
+        <td>25% MX/CA + 10% extra China tariff TS post</td>
+      </tr>
+      <tr>
+        <td>2024-11-06</td>
+        <td>2024-11-06</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="2.49">
+          +2.49
+        </td>
+        <td>Trump declared winner - Trump trade</td>
+      </tr>
+      <tr>
+        <td>2024-11-05</td>
+        <td>2024-11-05</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="1.21">
+          +1.21
+        </td>
+        <td>Election day</td>
+      </tr>
+      <tr>
+        <td>2024-09-16</td>
+        <td>2024-09-16</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="0.15">
+          +0.15
+        </td>
+        <td>Second assassination attempt</td>
+      </tr>
+      <tr>
+        <td>2024-09-11</td>
+        <td>2024-09-11</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="1.03">
+          +1.03
+        </td>
+        <td>Harris debate widely seen as Trump loss</td>
+      </tr>
+      <tr>
+        <td>2024-07-22</td>
+        <td>2024-07-22</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="1.03">
+          +1.03
+        </td>
+        <td>Biden drops out, endorses Harris</td>
+      </tr>
+      <tr>
+        <td>2024-07-15</td>
+        <td>2024-07-15</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num pos"
+            data-order="0.28">
+          +0.28
+        </td>
+        <td>Butler shooting rally + Vance VP</td>
+      </tr>
+      <tr>
+        <td>2024-06-28</td>
+        <td>2024-06-28</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="1">
+<span class="tag pos">+</span>
+        </td>
+        <td class="num neg"
+            data-order="-0.39">
+          -0.39
+        </td>
+        <td>Biden debate disaster</td>
+      </tr>
+      <tr>
+        <td>2024-05-31</td>
+        <td>2024-05-31</td>
+        <td><span class="tag cat-legal">legal</span></td>
+        <td data-order="-1">
+<span class="tag neg">−</span>
+        </td>
+        <td class="num pos"
+            data-order="0.91">
+          +0.91
+        </td>
+        <td>Convicted on 34 felony counts</td>
+      </tr>
+      <tr>
+        <td>2024-04-15</td>
+        <td>2024-04-15</td>
+        <td><span class="tag cat-legal">legal</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num neg"
+            data-order="-1.25">
+          -1.25
+        </td>
+        <td>NY hush-money trial begins</td>
+      </tr>
+      <tr>
+        <td>2024-03-05</td>
+        <td>2024-03-05</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num neg"
+            data-order="-1.0">
+          -1.00
+        </td>
+        <td>Super Tuesday</td>
+      </tr>
+      <tr>
+        <td>2024-01-16</td>
+        <td>2024-01-16</td>
+        <td><span class="tag cat-political">political</span></td>
+        <td data-order="0">
+<span class="tag neut">0</span>        </td>
+        <td class="num neg"
+            data-order="-0.37">
+          -0.37
+        </td>
+        <td>Iowa caucus landslide</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Event count by category</h2>
+<div class="card">
+  <div id="chart-cat-count" class="chart"></div>
+</div>
+
+    <div class="disclaimer">
+      <strong>Not investment advice.</strong> This site is a research / event-study tool.
+      Past correlations between Trump events and stock prices do not imply future returns.
+      Methodology: signed abnormal returns vs SPY on the trading day following each event.
+      Data: Yahoo Finance via yfinance. Last built 2026-06-01 11:23 UTC.
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      Window: 2023-12-01 → 2026-06-01 ·
+      58 events ·
+      134 stocks ·
+      benchmark <strong>SPY</strong>
+    </div>
+    <div style="margin-top: 6px;">
+      <a href="https://github.com/" target="_blank">source</a> ·
+      <a href="data/events.json" target="_blank">events.json</a> ·
+      <a href="data/stocks.json" target="_blank">stocks.json</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="assets/plotly-theme.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script>
+$(function() {
+  $('#tbl').DataTable({
+    order: [[1, 'desc']],
+    pageLength: 25,
+    lengthMenu: [[25, 50, 100, -1], [25, 50, 100, 'All']],
+  });
+});
+
+const counts = {"fomc": {"n": 12, "neg": 2, "neut": 8, "pos": 2}, "legal": {"n": 3, "neg": 1, "neut": 2, "pos": 0}, "political": {"n": 10, "neg": 2, "neut": 2, "pos": 6}, "powell": {"n": 6, "neg": 3, "neut": 0, "pos": 3}, "tariff": {"n": 15, "neg": 11, "neut": 0, "pos": 4}, "truth_social": {"n": 12, "neg": 9, "neut": 0, "pos": 3}};
+const cats = Object.keys(counts);
+const pos = cats.map(c => counts[c].pos);
+const neg = cats.map(c => counts[c].neg);
+const neut = cats.map(c => counts[c].neut);
+
+Plotly.newPlot('chart-cat-count', [
+  { x: cats, y: pos, name: 'Trump-positive', type: 'bar', marker: { color: PALETTE.pos } },
+  { x: cats, y: neg, name: 'Trump-negative', type: 'bar', marker: { color: PALETTE.neg } },
+  { x: cats, y: neut, name: 'Neutral / unsigned', type: 'bar', marker: { color: PALETTE.neut } },
+], {
+  ...PLOT_LAYOUT,
+  barmode: 'stack',
+  yaxis: { ...PLOT_LAYOUT.yaxis, title: 'Events' },
+}, PLOT_CONFIG);
+</script>
+</body>
+</html>

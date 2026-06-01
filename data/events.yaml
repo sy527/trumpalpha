@@ -1,0 +1,92 @@
+# Trump-event timeline. Each event:
+#   date:     YYYY-MM-DD (the calendar day; the script maps to next trading day)
+#   sign:     +1 = market read as Trump-positive / risk-on / dovish-Fed
+#             -1 = market read as Trump-negative / risk-off / hawkish-Fed / Fed-independence-fears
+#              0 = mixed / no clean directional read (still counted in reactivity stats)
+#   category: political | legal | tariff | truth_social | powell | fomc
+#   label:    short description
+#   source:   optional URL or note
+
+events:
+  # ===== 2024 political & legal =====
+  - {date: 2024-01-16, sign:  0, category: political,    label: "Iowa caucus landslide"}
+  - {date: 2024-03-05, sign:  0, category: political,    label: "Super Tuesday"}
+  - {date: 2024-04-15, sign:  0, category: legal,        label: "NY hush-money trial begins"}
+  - {date: 2024-05-31, sign: -1, category: legal,        label: "Convicted on 34 felony counts"}
+  - {date: 2024-06-28, sign:  1, category: political,    label: "Biden debate disaster"}
+  - {date: 2024-07-15, sign:  1, category: political,    label: "Butler shooting rally + Vance VP"}
+  - {date: 2024-07-22, sign: -1, category: political,    label: "Biden drops out, endorses Harris"}
+  - {date: 2024-09-11, sign: -1, category: political,    label: "Harris debate widely seen as Trump loss"}
+  - {date: 2024-09-16, sign:  1, category: political,    label: "Second assassination attempt"}
+  - {date: 2024-11-05, sign:  1, category: political,    label: "Election day"}
+  - {date: 2024-11-06, sign:  1, category: political,    label: "Trump declared winner - Trump trade"}
+
+  # ===== 2024 Truth Social transition =====
+  - {date: 2024-11-25, sign: -1, category: truth_social, label: "25% MX/CA + 10% extra China tariff TS post"}
+  - {date: 2024-11-30, sign: -1, category: truth_social, label: "BRICS 100% tariff threat TS post"}
+  - {date: 2024-12-02, sign:  0, category: political,    label: "Cabinet picks finalized"}
+
+  # ===== 2024 FOMC =====
+  - {date: 2024-12-18, sign: -1, category: fomc,         label: "Hawkish cut - fewer 2025 cuts signaled"}
+
+  # ===== Early 2025 =====
+  - {date: 2025-01-20, sign:  1, category: political,    label: "Inauguration"}
+  - {date: 2025-01-21, sign:  0, category: political,    label: "Day-1 EO flurry"}
+  - {date: 2025-01-29, sign: -1, category: fomc,         label: "Jan FOMC hold - hawkish hold"}
+
+  # ===== Tariff / Truth Social Feb-Mar 2025 =====
+  - {date: 2025-02-01, sign: -1, category: truth_social, label: "TS post: tariffs on MX/CA/CN announced"}
+  - {date: 2025-02-03, sign: -1, category: tariff,       label: "Tariffs imposed MX/CA/CN"}
+  - {date: 2025-02-04, sign:  1, category: truth_social, label: "MX/CA tariffs paused 30 days TS post"}
+  - {date: 2025-02-10, sign: -1, category: tariff,       label: "Steel/aluminum 25% announcement"}
+  - {date: 2025-02-13, sign: -1, category: truth_social, label: "Reciprocal tariff EO TS post"}
+  - {date: 2025-03-04, sign: -1, category: tariff,       label: "MX/CA tariffs effective"}
+  - {date: 2025-03-06, sign:  1, category: tariff,       label: "USMCA goods exempted"}
+  - {date: 2025-03-11, sign: -1, category: truth_social, label: "Doubled Canadian steel TS post"}
+  - {date: 2025-03-12, sign: -1, category: tariff,       label: "Steel/Al effective; EU retaliates"}
+  - {date: 2025-03-19, sign:  0, category: fomc,         label: "Mar FOMC hold - slower QT"}
+
+  # ===== Liberation Day =====
+  - {date: 2025-04-02, sign: -1, category: tariff,       label: "Liberation Day reciprocal tariffs"}
+  - {date: 2025-04-03, sign: -1, category: tariff,       label: "Tariff selloff continues"}
+  - {date: 2025-04-04, sign: -1, category: tariff,       label: "China retaliates 34%"}
+  - {date: 2025-04-07, sign: -1, category: tariff,       label: "Continued tariff selloff"}
+  - {date: 2025-04-08, sign:  1, category: truth_social, label: "'BE COOL!' / 'GREAT TIME TO BUY DJT' TS post"}
+  - {date: 2025-04-09, sign:  1, category: tariff,       label: "90-day tariff pause - historic 1-day rally"}
+  - {date: 2025-04-10, sign: -1, category: tariff,       label: "China tariffs escalated to 145%"}
+
+  # ===== Powell attacks =====
+  - {date: 2025-04-17, sign: -1, category: powell,       label: "Trump: 'Powell termination cannot come fast enough'"}
+  - {date: 2025-04-21, sign: -1, category: powell,       label: "Trump renews Powell attacks; gold rips"}
+  - {date: 2025-04-22, sign:  1, category: powell,       label: "Trump walks back: 'no intention to fire'"}
+
+  # ===== May 2025 =====
+  - {date: 2025-05-07, sign:  0, category: fomc,         label: "May FOMC hold"}
+  - {date: 2025-05-12, sign:  1, category: tariff,       label: "US-China 90-day truce"}
+  - {date: 2025-05-23, sign: -1, category: truth_social, label: "50% EU tariff threat TS post"}
+  - {date: 2025-05-25, sign:  1, category: truth_social, label: "EU 50% paused to Jul 9 TS post"}
+
+  # ===== Jun-Aug 2025 =====
+  - {date: 2025-06-04, sign: -1, category: tariff,       label: "Steel/Al doubled to 50%"}
+  - {date: 2025-06-18, sign:  0, category: fomc,         label: "Jun FOMC hold - dot plot 2 cuts"}
+  - {date: 2025-07-07, sign: -1, category: truth_social, label: "Tariff letters to 14 countries TS posts"}
+  - {date: 2025-07-09, sign: -1, category: tariff,       label: "Reciprocal deadline; new letters"}
+  - {date: 2025-07-16, sign: -1, category: powell,       label: "Reports Trump drafted Powell firing letter"}
+  - {date: 2025-07-17, sign:  1, category: powell,       label: "Trump denies Powell firing plan"}
+  - {date: 2025-07-30, sign:  0, category: fomc,         label: "Jul FOMC hold - dovish dissent"}
+  - {date: 2025-08-01, sign: -1, category: tariff,       label: "New tariff rates effective globally"}
+  - {date: 2025-08-06, sign: -1, category: truth_social, label: "India 50% tariff TS post"}
+  - {date: 2025-08-22, sign:  1, category: powell,       label: "Powell Jackson Hole dovish pivot"}
+
+  # ===== Sep-Dec 2025 =====
+  - {date: 2025-09-17, sign:  1, category: fomc,         label: "Sep FOMC - FIRST CUT 25bps"}
+  - {date: 2025-10-10, sign: -1, category: truth_social, label: "100% China tariff threat TS post"}
+  - {date: 2025-10-27, sign:  1, category: tariff,       label: "China trade truce / framework"}
+  - {date: 2025-10-29, sign:  1, category: fomc,         label: "Oct FOMC - second cut 25bps"}
+  - {date: 2025-11-10, sign:  0, category: legal,        label: "SCOTUS IEEPA tariff arguments"}
+  - {date: 2025-12-10, sign:  0, category: fomc,         label: "Dec FOMC decision"}
+
+  # ===== 2026 =====
+  - {date: 2026-01-28, sign:  0, category: fomc,         label: "Jan 2026 FOMC decision"}
+  - {date: 2026-03-18, sign:  0, category: fomc,         label: "Mar 2026 FOMC decision"}
+  - {date: 2026-04-29, sign:  0, category: fomc,         label: "Apr 2026 FOMC decision"}

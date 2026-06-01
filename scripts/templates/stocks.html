@@ -1,0 +1,82 @@
+{% extends "_base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+{% endblock %}
+
+{% block main %}
+<h1>Stock ranking by Trump-event sensitivity</h1>
+<p class="dim">
+  Each row shows a stock's signed abnormal return (vs SPY) on event days, and the t-statistic of that average.
+  <strong>|t| ≥ 2</strong> = statistically meaningful at ~95% confidence given the sample size.
+  Click any column to sort.
+</p>
+
+<h3>How to read this table</h3>
+<ul class="dim" style="font-size: 13px;">
+  <li><strong>AR %</strong>: average signed abnormal return per event. Positive = moves with expected Trump direction.</li>
+  <li><strong>t</strong>: how reliable that average is. <span class="sig-3">≥3</span> very strong, <span class="sig-2">≥2</span> meaningful, <span class="sig-1">≥1</span> directional, otherwise noise.</li>
+  <li><strong>vol_ratio</strong>: stock's volatility on event days ÷ non-event days. &gt;1.5 = clearly Trump-reactive.</li>
+</ul>
+
+<div class="card tight">
+  <table id="tbl" class="data" style="width: 100%;">
+    <thead>
+      <tr>
+        <th>Ticker</th>
+        <th class="num">ALL AR%</th>
+        <th class="num">ALL t</th>
+        <th class="num">Tariff AR%</th>
+        <th class="num">Tariff t</th>
+        <th class="num">TS AR%</th>
+        <th class="num">TS t</th>
+        <th class="num">Powell AR%</th>
+        <th class="num">Powell t</th>
+        <th class="num">FOMC AR%</th>
+        <th class="num">FOMC t</th>
+        <th class="num">vol_ratio</th>
+        <th class="num">ann_vol%</th>
+        <th class="num">tot ret%</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in stocks %}
+      <tr>
+        <td class="ticker">{{ s.ticker }}</td>
+        <td class="num {% if s.ALL_AR and s.ALL_AR > 0 %}pos{% elif s.ALL_AR and s.ALL_AR < 0 %}neg{% endif %}"
+            data-order="{{ s.ALL_AR if s.ALL_AR is not none else 0 }}">{{ fmt_num(s.ALL_AR, 2, True) }}</td>
+        <td class="num {{ sig_class(s.ALL_t) }}"
+            data-order="{{ s.ALL_t if s.ALL_t is not none else 0 }}">{{ fmt_num(s.ALL_t, 2) }}</td>
+        <td class="num" data-order="{{ s.tariff_AR if s.tariff_AR is not none else 0 }}">{{ fmt_num(s.tariff_AR, 2, True) }}</td>
+        <td class="num {{ sig_class(s.tariff_t) }}" data-order="{{ s.tariff_t if s.tariff_t is not none else 0 }}">{{ fmt_num(s.tariff_t, 2) }}</td>
+        <td class="num" data-order="{{ s.truth_social_AR if s.truth_social_AR is not none else 0 }}">{{ fmt_num(s.truth_social_AR, 2, True) }}</td>
+        <td class="num {{ sig_class(s.truth_social_t) }}" data-order="{{ s.truth_social_t if s.truth_social_t is not none else 0 }}">{{ fmt_num(s.truth_social_t, 2) }}</td>
+        <td class="num" data-order="{{ s.powell_AR if s.powell_AR is not none else 0 }}">{{ fmt_num(s.powell_AR, 2, True) }}</td>
+        <td class="num {{ sig_class(s.powell_t) }}" data-order="{{ s.powell_t if s.powell_t is not none else 0 }}">{{ fmt_num(s.powell_t, 2) }}</td>
+        <td class="num" data-order="{{ s.fomc_AR if s.fomc_AR is not none else 0 }}">{{ fmt_num(s.fomc_AR, 2, True) }}</td>
+        <td class="num {{ sig_class(s.fomc_t) }}" data-order="{{ s.fomc_t if s.fomc_t is not none else 0 }}">{{ fmt_num(s.fomc_t, 2) }}</td>
+        <td class="num" data-order="{{ s.vol_ratio if s.vol_ratio is not none else 0 }}">{{ fmt_num(s.vol_ratio, 2) }}</td>
+        <td class="num" data-order="{{ s.ann_vol if s.ann_vol is not none else 0 }}">{{ fmt_num(s.ann_vol, 1) }}</td>
+        <td class="num {% if s.total_return and s.total_return > 0 %}pos{% elif s.total_return and s.total_return < 0 %}neg{% endif %}"
+            data-order="{{ s.total_return if s.total_return is not none else 0 }}">{{ fmt_num(s.total_return, 1, True) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script>
+$(function() {
+  $('#tbl').DataTable({
+    order: [[2, 'desc']],          // sort by ALL_t descending
+    pageLength: 50,
+    lengthMenu: [[25, 50, 100, -1], [25, 50, 100, 'All']],
+    scrollX: true,
+  });
+});
+</script>
+{% endblock %}

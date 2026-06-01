@@ -1,0 +1,84 @@
+{% extends "_base.html" %}
+
+{% block main %}
+<h1>Methodology</h1>
+<p class="dim">No black boxes. Here's exactly what's computed and how to read it.</p>
+
+<h2>1. Event timeline</h2>
+<p>
+  Every event in <a href="data/events.json"><code>events.json</code></a> has four fields:
+</p>
+<ul>
+  <li><strong>date</strong> — calendar date of the event (often after-hours or weekend).</li>
+  <li><strong>category</strong> — one of <code>tariff</code>, <code>truth_social</code>, <code>powell</code>, <code>fomc</code>, <code>political</code>, <code>legal</code>.</li>
+  <li><strong>sign</strong> — directional read: <code>+1</code> = market-positive (e.g. tariff pause, rate cut, Powell walk-back), <code>−1</code> = market-negative (e.g. tariff hike, Powell-firing threat), <code>0</code> = mixed.</li>
+  <li><strong>label</strong> — short description.</li>
+</ul>
+<p>
+  Each calendar date is mapped to the <em>next trading day</em>, so a Saturday tweet is attributed to Monday's
+  open-to-close return.
+</p>
+
+<h2>2. Abnormal returns</h2>
+<p>For each event-day <em>t</em> and each stock <em>i</em>:</p>
+<pre style="background: var(--bg-elev); padding: 14px 18px; border-radius: 6px; font-family: var(--mono); font-size: 13px; overflow-x: auto;">AR<sub>i,t</sub> = r<sub>i,t</sub> − r<sub>SPY,t</sub></pre>
+<p>That is: the stock's daily return minus the SPY return on the same day. This strips out broad market direction.</p>
+
+<h2>3. Signed abnormal return</h2>
+<p>To check whether a stock moves <em>with</em> the expected Trump-trade direction:</p>
+<pre style="background: var(--bg-elev); padding: 14px 18px; border-radius: 6px; font-family: var(--mono); font-size: 13px; overflow-x: auto;">signed_AR<sub>i,t</sub> = sign<sub>t</sub> · AR<sub>i,t</sub>
+mean signed_AR<sub>i</sub> = (1/N) · Σ<sub>t</sub> signed_AR<sub>i,t</sub></pre>
+<p>
+  Positive signed AR = the stock rose on Trump-positive events <em>and</em> fell on Trump-negative ones,
+  averaged across N events. Negative signed AR = the stock acts as a <strong>hedge</strong> — gold, long bonds,
+  defensive bond-proxies all show negative signed AR.
+</p>
+
+<h2>4. The t-statistic</h2>
+<p>Because event days are noisy, a single high return doesn't mean much. The t-stat tells you whether the average is reliably non-zero:</p>
+<pre style="background: var(--bg-elev); padding: 14px 18px; border-radius: 6px; font-family: var(--mono); font-size: 13px; overflow-x: auto;">t = mean(signed_AR) / (stdev(signed_AR) / √N)</pre>
+<p>Rule of thumb:</p>
+<ul>
+  <li><span class="sig-3">|t| ≥ 3</span> — very strong (~99% confidence)</li>
+  <li><span class="sig-2">|t| ≥ 2</span> — meaningful (~95% confidence)</li>
+  <li><span class="sig-1">|t| ≥ 1</span> — directional but noisy</li>
+  <li><span class="sig-0">|t| &lt; 1</span> — indistinguishable from noise</li>
+</ul>
+<p>The <a href="stocks.html">Stocks table</a> color-codes t-stats so you can scan for real signal.</p>
+
+<h2>5. The basket backtest</h2>
+<p>The headline cumulative-return chart shows:</p>
+<ul>
+  <li><strong>Long basket</strong>: top {{ n_longs }} stocks with t ≥ 1.5 and positive ALL-category AR. Equal-weighted, daily-rebalanced.</li>
+  <li><strong>Short basket</strong>: bottom {{ n_shorts }} with t ≤ −1.5 and negative AR. The hedges.</li>
+  <li><strong>SPY</strong>: passive benchmark, same window.</li>
+</ul>
+<p>
+  This is <strong>not</strong> a tradeable strategy — there's no transaction-cost model, no borrow-fee model,
+  no slippage. It's a sanity check on whether the t-stats translate to actual cumulative outperformance.
+</p>
+
+<h2>6. Limitations &amp; caveats</h2>
+<ul>
+  <li><strong>Look-ahead bias.</strong> Event signs are assigned <em>knowing</em> the market reaction. A live version would tag posts in real time using NLP + LLM classifiers and would be less clean.</li>
+  <li><strong>Event-day-only.</strong> We don't model pre-announcement drift or post-event reversals.</li>
+  <li><strong>Small samples per category.</strong> 6 Powell events, 4 directionally-signed FOMC — t-stats from those are noisier than from the 15 tariff events.</li>
+  <li><strong>Survivorship.</strong> Universe is filtered to stocks with ≥80% trading-day coverage and median price ≥ $1. Delisted/bankrupt names are dropped.</li>
+  <li><strong>Daily granularity.</strong> Some Truth Social posts move markets intraday but reverse by close. We see only the daily net.</li>
+  <li><strong>No multiple-comparison correction.</strong> With {{ meta.n_stocks }} stocks tested across 6 categories, some t &gt; 2 will appear by chance. Use the chart and narrative consistency as a sanity check.</li>
+</ul>
+
+<h2>7. Data &amp; rebuild</h2>
+<ul>
+  <li>Prices: <a href="https://github.com/ranaroussi/yfinance">yfinance</a> (Yahoo Finance), daily adjusted close.</li>
+  <li>Events: hand-curated YAML at <code>data/events.yaml</code>.</li>
+  <li>Universe: <code>data/universe.yaml</code>, ~{{ meta.n_stocks }} symbols across {{ 18 }} theme baskets.</li>
+  <li>Build: <code>python3 scripts/build_data.py &amp;&amp; python3 scripts/build_site.py</code>.</li>
+  <li>Refresh cadence: nightly via GitHub Actions (or run locally any time).</li>
+</ul>
+
+<h2>8. Adding a new event</h2>
+<p>Append to <code>data/events.yaml</code>:</p>
+<pre style="background: var(--bg-elev); padding: 14px 18px; border-radius: 6px; font-family: var(--mono); font-size: 13px; overflow-x: auto;">- {date: 2026-06-15, sign: -1, category: tariff, label: "..."}</pre>
+<p>Then rebuild. That's it.</p>
+{% endblock %}

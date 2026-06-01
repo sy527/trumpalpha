@@ -1,0 +1,466 @@
+[
+  {
+    "date": "2024-01-16",
+    "sign": 0,
+    "category": "political",
+    "label": "Iowa caucus landslide",
+    "trading_day": "2024-01-16",
+    "spy_return_%": -0.37
+  },
+  {
+    "date": "2024-03-05",
+    "sign": 0,
+    "category": "political",
+    "label": "Super Tuesday",
+    "trading_day": "2024-03-05",
+    "spy_return_%": -1.0
+  },
+  {
+    "date": "2024-04-15",
+    "sign": 0,
+    "category": "legal",
+    "label": "NY hush-money trial begins",
+    "trading_day": "2024-04-15",
+    "spy_return_%": -1.25
+  },
+  {
+    "date": "2024-05-31",
+    "sign": -1,
+    "category": "legal",
+    "label": "Convicted on 34 felony counts",
+    "trading_day": "2024-05-31",
+    "spy_return_%": 0.91
+  },
+  {
+    "date": "2024-06-28",
+    "sign": 1,
+    "category": "political",
+    "label": "Biden debate disaster",
+    "trading_day": "2024-06-28",
+    "spy_return_%": -0.39
+  },
+  {
+    "date": "2024-07-15",
+    "sign": 1,
+    "category": "political",
+    "label": "Butler shooting rally + Vance VP",
+    "trading_day": "2024-07-15",
+    "spy_return_%": 0.28
+  },
+  {
+    "date": "2024-07-22",
+    "sign": -1,
+    "category": "political",
+    "label": "Biden drops out, endorses Harris",
+    "trading_day": "2024-07-22",
+    "spy_return_%": 1.03
+  },
+  {
+    "date": "2024-09-11",
+    "sign": -1,
+    "category": "political",
+    "label": "Harris debate widely seen as Trump loss",
+    "trading_day": "2024-09-11",
+    "spy_return_%": 1.03
+  },
+  {
+    "date": "2024-09-16",
+    "sign": 1,
+    "category": "political",
+    "label": "Second assassination attempt",
+    "trading_day": "2024-09-16",
+    "spy_return_%": 0.15
+  },
+  {
+    "date": "2024-11-05",
+    "sign": 1,
+    "category": "political",
+    "label": "Election day",
+    "trading_day": "2024-11-05",
+    "spy_return_%": 1.21
+  },
+  {
+    "date": "2024-11-06",
+    "sign": 1,
+    "category": "political",
+    "label": "Trump declared winner - Trump trade",
+    "trading_day": "2024-11-06",
+    "spy_return_%": 2.49
+  },
+  {
+    "date": "2024-11-25",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "25% MX/CA + 10% extra China tariff TS post",
+    "trading_day": "2024-11-25",
+    "spy_return_%": 0.34
+  },
+  {
+    "date": "2024-11-30",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "BRICS 100% tariff threat TS post",
+    "trading_day": "2024-12-02",
+    "spy_return_%": 0.18
+  },
+  {
+    "date": "2024-12-18",
+    "sign": -1,
+    "category": "fomc",
+    "label": "Hawkish cut - fewer 2025 cuts signaled",
+    "trading_day": "2024-12-18",
+    "spy_return_%": -2.98
+  },
+  {
+    "date": "2025-01-20",
+    "sign": 1,
+    "category": "political",
+    "label": "Inauguration",
+    "trading_day": "2025-01-21",
+    "spy_return_%": 0.92
+  },
+  {
+    "date": "2025-01-29",
+    "sign": -1,
+    "category": "fomc",
+    "label": "Jan FOMC hold - hawkish hold",
+    "trading_day": "2025-01-29",
+    "spy_return_%": -0.45
+  },
+  {
+    "date": "2025-02-01",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "TS post: tariffs on MX/CA/CN announced",
+    "trading_day": "2025-02-03",
+    "spy_return_%": -0.67
+  },
+  {
+    "date": "2025-02-04",
+    "sign": 1,
+    "category": "truth_social",
+    "label": "MX/CA tariffs paused 30 days TS post",
+    "trading_day": "2025-02-04",
+    "spy_return_%": 0.67
+  },
+  {
+    "date": "2025-02-10",
+    "sign": -1,
+    "category": "tariff",
+    "label": "Steel/aluminum 25% announcement",
+    "trading_day": "2025-02-10",
+    "spy_return_%": 0.68
+  },
+  {
+    "date": "2025-02-13",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "Reciprocal tariff EO TS post",
+    "trading_day": "2025-02-13",
+    "spy_return_%": 1.06
+  },
+  {
+    "date": "2025-03-04",
+    "sign": -1,
+    "category": "tariff",
+    "label": "MX/CA tariffs effective",
+    "trading_day": "2025-03-04",
+    "spy_return_%": -1.18
+  },
+  {
+    "date": "2025-03-06",
+    "sign": 1,
+    "category": "tariff",
+    "label": "USMCA goods exempted",
+    "trading_day": "2025-03-06",
+    "spy_return_%": -1.78
+  },
+  {
+    "date": "2025-03-11",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "Doubled Canadian steel TS post",
+    "trading_day": "2025-03-11",
+    "spy_return_%": -0.83
+  },
+  {
+    "date": "2025-03-12",
+    "sign": -1,
+    "category": "tariff",
+    "label": "Steel/Al effective; EU retaliates",
+    "trading_day": "2025-03-12",
+    "spy_return_%": 0.53
+  },
+  {
+    "date": "2025-03-19",
+    "sign": 0,
+    "category": "fomc",
+    "label": "Mar FOMC hold - slower QT",
+    "trading_day": "2025-03-19",
+    "spy_return_%": 1.09
+  },
+  {
+    "date": "2025-04-02",
+    "sign": -1,
+    "category": "tariff",
+    "label": "Liberation Day reciprocal tariffs",
+    "trading_day": "2025-04-02",
+    "spy_return_%": 0.63
+  },
+  {
+    "date": "2025-04-03",
+    "sign": -1,
+    "category": "tariff",
+    "label": "Tariff selloff continues",
+    "trading_day": "2025-04-03",
+    "spy_return_%": -4.93
+  },
+  {
+    "date": "2025-04-04",
+    "sign": -1,
+    "category": "tariff",
+    "label": "China retaliates 34%",
+    "trading_day": "2025-04-04",
+    "spy_return_%": -5.85
+  },
+  {
+    "date": "2025-04-07",
+    "sign": -1,
+    "category": "tariff",
+    "label": "Continued tariff selloff",
+    "trading_day": "2025-04-07",
+    "spy_return_%": -0.18
+  },
+  {
+    "date": "2025-04-08",
+    "sign": 1,
+    "category": "truth_social",
+    "label": "'BE COOL!' / 'GREAT TIME TO BUY DJT' TS post",
+    "trading_day": "2025-04-08",
+    "spy_return_%": -1.57
+  },
+  {
+    "date": "2025-04-09",
+    "sign": 1,
+    "category": "tariff",
+    "label": "90-day tariff pause - historic 1-day rally",
+    "trading_day": "2025-04-09",
+    "spy_return_%": 10.5
+  },
+  {
+    "date": "2025-04-10",
+    "sign": -1,
+    "category": "tariff",
+    "label": "China tariffs escalated to 145%",
+    "trading_day": "2025-04-10",
+    "spy_return_%": -4.38
+  },
+  {
+    "date": "2025-04-17",
+    "sign": -1,
+    "category": "powell",
+    "label": "Trump: 'Powell termination cannot come fast enough'",
+    "trading_day": "2025-04-17",
+    "spy_return_%": 0.14
+  },
+  {
+    "date": "2025-04-21",
+    "sign": -1,
+    "category": "powell",
+    "label": "Trump renews Powell attacks; gold rips",
+    "trading_day": "2025-04-21",
+    "spy_return_%": -2.38
+  },
+  {
+    "date": "2025-04-22",
+    "sign": 1,
+    "category": "powell",
+    "label": "Trump walks back: 'no intention to fire'",
+    "trading_day": "2025-04-22",
+    "spy_return_%": 2.6
+  },
+  {
+    "date": "2025-05-07",
+    "sign": 0,
+    "category": "fomc",
+    "label": "May FOMC hold",
+    "trading_day": "2025-05-07",
+    "spy_return_%": 0.42
+  },
+  {
+    "date": "2025-05-12",
+    "sign": 1,
+    "category": "tariff",
+    "label": "US-China 90-day truce",
+    "trading_day": "2025-05-12",
+    "spy_return_%": 3.3
+  },
+  {
+    "date": "2025-05-23",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "50% EU tariff threat TS post",
+    "trading_day": "2025-05-23",
+    "spy_return_%": -0.68
+  },
+  {
+    "date": "2025-05-25",
+    "sign": 1,
+    "category": "truth_social",
+    "label": "EU 50% paused to Jul 9 TS post",
+    "trading_day": "2025-05-27",
+    "spy_return_%": 2.08
+  },
+  {
+    "date": "2025-06-04",
+    "sign": -1,
+    "category": "tariff",
+    "label": "Steel/Al doubled to 50%",
+    "trading_day": "2025-06-04",
+    "spy_return_%": -0.03
+  },
+  {
+    "date": "2025-06-18",
+    "sign": 0,
+    "category": "fomc",
+    "label": "Jun FOMC hold - dot plot 2 cuts",
+    "trading_day": "2025-06-18",
+    "spy_return_%": -0.02
+  },
+  {
+    "date": "2025-07-07",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "Tariff letters to 14 countries TS posts",
+    "trading_day": "2025-07-07",
+    "spy_return_%": -0.75
+  },
+  {
+    "date": "2025-07-09",
+    "sign": -1,
+    "category": "tariff",
+    "label": "Reciprocal deadline; new letters",
+    "trading_day": "2025-07-09",
+    "spy_return_%": 0.6
+  },
+  {
+    "date": "2025-07-16",
+    "sign": -1,
+    "category": "powell",
+    "label": "Reports Trump drafted Powell firing letter",
+    "trading_day": "2025-07-16",
+    "spy_return_%": 0.33
+  },
+  {
+    "date": "2025-07-17",
+    "sign": 1,
+    "category": "powell",
+    "label": "Trump denies Powell firing plan",
+    "trading_day": "2025-07-17",
+    "spy_return_%": 0.61
+  },
+  {
+    "date": "2025-07-30",
+    "sign": 0,
+    "category": "fomc",
+    "label": "Jul FOMC hold - dovish dissent",
+    "trading_day": "2025-07-30",
+    "spy_return_%": -0.13
+  },
+  {
+    "date": "2025-08-01",
+    "sign": -1,
+    "category": "tariff",
+    "label": "New tariff rates effective globally",
+    "trading_day": "2025-08-01",
+    "spy_return_%": -1.64
+  },
+  {
+    "date": "2025-08-06",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "India 50% tariff TS post",
+    "trading_day": "2025-08-06",
+    "spy_return_%": 0.77
+  },
+  {
+    "date": "2025-08-22",
+    "sign": 1,
+    "category": "powell",
+    "label": "Powell Jackson Hole dovish pivot",
+    "trading_day": "2025-08-22",
+    "spy_return_%": 1.54
+  },
+  {
+    "date": "2025-09-17",
+    "sign": 1,
+    "category": "fomc",
+    "label": "Sep FOMC - FIRST CUT 25bps",
+    "trading_day": "2025-09-17",
+    "spy_return_%": -0.12
+  },
+  {
+    "date": "2025-10-10",
+    "sign": -1,
+    "category": "truth_social",
+    "label": "100% China tariff threat TS post",
+    "trading_day": "2025-10-10",
+    "spy_return_%": -2.7
+  },
+  {
+    "date": "2025-10-27",
+    "sign": 1,
+    "category": "tariff",
+    "label": "China trade truce / framework",
+    "trading_day": "2025-10-27",
+    "spy_return_%": 1.18
+  },
+  {
+    "date": "2025-10-29",
+    "sign": 1,
+    "category": "fomc",
+    "label": "Oct FOMC - second cut 25bps",
+    "trading_day": "2025-10-29",
+    "spy_return_%": 0.05
+  },
+  {
+    "date": "2025-11-10",
+    "sign": 0,
+    "category": "legal",
+    "label": "SCOTUS IEEPA tariff arguments",
+    "trading_day": "2025-11-10",
+    "spy_return_%": 1.56
+  },
+  {
+    "date": "2025-12-10",
+    "sign": 0,
+    "category": "fomc",
+    "label": "Dec FOMC decision",
+    "trading_day": "2025-12-10",
+    "spy_return_%": 0.66
+  },
+  {
+    "date": "2026-01-28",
+    "sign": 0,
+    "category": "fomc",
+    "label": "Jan 2026 FOMC decision",
+    "trading_day": "2026-01-28",
+    "spy_return_%": -0.01
+  },
+  {
+    "date": "2026-03-18",
+    "sign": 0,
+    "category": "fomc",
+    "label": "Mar 2026 FOMC decision",
+    "trading_day": "2026-03-18",
+    "spy_return_%": -1.4
+  },
+  {
+    "date": "2026-04-29",
+    "sign": 0,
+    "category": "fomc",
+    "label": "Apr 2026 FOMC decision",
+    "trading_day": "2026-04-29",
+    "spy_return_%": -0.02
+  }
+]

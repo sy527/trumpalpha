@@ -1,0 +1,79 @@
+{% extends "_base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+{% endblock %}
+
+{% block main %}
+<h1>Trump-event timeline</h1>
+<p class="dim">All {{ n_events }} events, {{ n_signed }} with a directional read. Click any column to sort.</p>
+
+<div class="card tight">
+  <table id="tbl" class="data" style="width: 100%;">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Trading day</th>
+        <th>Category</th>
+        <th>Sign</th>
+        <th class="num">SPY %</th>
+        <th>Event</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in events %}
+      <tr>
+        <td>{{ e.date }}</td>
+        <td>{{ e.trading_day }}</td>
+        <td><span class="tag cat-{{ e.category }}">{{ e.category }}</span></td>
+        <td data-order="{{ e.sign }}">
+          {% if e.sign == 1 %}<span class="tag pos">+</span>
+          {% elif e.sign == -1 %}<span class="tag neg">−</span>
+          {% else %}<span class="tag neut">0</span>{% endif %}
+        </td>
+        <td class="num {% if e['spy_return_%'] and e['spy_return_%'] > 0 %}pos{% elif e['spy_return_%'] and e['spy_return_%'] < 0 %}neg{% endif %}"
+            data-order="{{ e['spy_return_%'] if e['spy_return_%'] is not none else 0 }}">
+          {{ fmt_num(e['spy_return_%'], 2, True) }}
+        </td>
+        <td>{{ e.label }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Event count by category</h2>
+<div class="card">
+  <div id="chart-cat-count" class="chart"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script>
+$(function() {
+  $('#tbl').DataTable({
+    order: [[1, 'desc']],
+    pageLength: 25,
+    lengthMenu: [[25, 50, 100, -1], [25, 50, 100, 'All']],
+  });
+});
+
+const counts = {{ cat_summary | tojson }};
+const cats = Object.keys(counts);
+const pos = cats.map(c => counts[c].pos);
+const neg = cats.map(c => counts[c].neg);
+const neut = cats.map(c => counts[c].neut);
+
+Plotly.newPlot('chart-cat-count', [
+  { x: cats, y: pos, name: 'Trump-positive', type: 'bar', marker: { color: PALETTE.pos } },
+  { x: cats, y: neg, name: 'Trump-negative', type: 'bar', marker: { color: PALETTE.neg } },
+  { x: cats, y: neut, name: 'Neutral / unsigned', type: 'bar', marker: { color: PALETTE.neut } },
+], {
+  ...PLOT_LAYOUT,
+  barmode: 'stack',
+  yaxis: { ...PLOT_LAYOUT.yaxis, title: 'Events' },
+}, PLOT_CONFIG);
+</script>
+{% endblock %}

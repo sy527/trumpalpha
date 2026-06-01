@@ -1,0 +1,739 @@
+{
+  "trump_media": {
+    "label": "Trump Media",
+    "color": "#a855f7",
+    "tickers": [
+      "DJT"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 1.49,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -1.17,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": -2.78,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": -1.84,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 2.39,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 6.22,
+        "n": 1
+      }
+    }
+  },
+  "oil_services": {
+    "label": "Oil services / drillers",
+    "color": "#f59e0b",
+    "tickers": [
+      "HAL",
+      "SLB",
+      "PSX",
+      "DVN",
+      "EOG",
+      "OXY",
+      "COP",
+      "XOM",
+      "CVX"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 1.24,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": 0.42,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": -0.04,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 0.15,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 0.85,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -1.37,
+        "n": 1
+      }
+    }
+  },
+  "regional_banks": {
+    "label": "Regional banks (deregulation)",
+    "color": "#10b981",
+    "tickers": [
+      "KEY",
+      "ZION",
+      "RF",
+      "FITB",
+      "KRE"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 0.61,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": 0.74,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 0.37,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 0.61,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 2.35,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -1.09,
+        "n": 1
+      }
+    }
+  },
+  "big_banks": {
+    "label": "Big banks",
+    "color": "#059669",
+    "tickers": [
+      "JPM",
+      "BAC",
+      "WFC",
+      "C",
+      "GS",
+      "MS"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 0.62,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": 0.18,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 0.12,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 0.14,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 2.06,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -0.59,
+        "n": 1
+      }
+    }
+  },
+  "crypto": {
+    "label": "Crypto miners & proxies",
+    "color": "#f97316",
+    "tickers": [
+      "COIN",
+      "MSTR",
+      "MARA",
+      "RIOT",
+      "CLSK",
+      "HUT",
+      "BITF",
+      "IBIT",
+      "HOOD"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 0.28,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.04,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 1.37,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 1.37,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 3.5,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 3.37,
+        "n": 1
+      }
+    }
+  },
+  "defense": {
+    "label": "Defense contractors",
+    "color": "#64748b",
+    "tickers": [
+      "LMT",
+      "RTX",
+      "NOC",
+      "GD",
+      "HII",
+      "LHX"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -0.86,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": 0.63,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": -1.39,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": -0.27,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 0.71,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -0.77,
+        "n": 1
+      }
+    }
+  },
+  "semis": {
+    "label": "Semiconductors (China supply chain)",
+    "color": "#3b82f6",
+    "tickers": [
+      "NVDA",
+      "AMD",
+      "INTC",
+      "QCOM",
+      "MU",
+      "AVGO",
+      "TSM",
+      "ASML",
+      "SMCI"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 0.32,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.01,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 0.57,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 0.18,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": -0.85,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 1.98,
+        "n": 1
+      }
+    }
+  },
+  "china_adr": {
+    "label": "China ADRs",
+    "color": "#ef4444",
+    "tickers": [
+      "BABA",
+      "JD",
+      "PDD",
+      "BIDU",
+      "NIO",
+      "XPEV",
+      "LI",
+      "BILI"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 0.11,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.72,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 0.8,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 1.1,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": -1.88,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 2.5,
+        "n": 1
+      }
+    }
+  },
+  "retail_tariff": {
+    "label": "Retail (China-tariff exposed)",
+    "color": "#dc2626",
+    "tickers": [
+      "WMT",
+      "TGT",
+      "COST",
+      "DG",
+      "DLTR",
+      "BBY",
+      "NKE",
+      "LULU"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -0.08,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.34,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": -0.92,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": -0.73,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": -1.0,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -2.01,
+        "n": 1
+      }
+    }
+  },
+  "auto": {
+    "label": "Auto (USMCA exposed)",
+    "color": "#0ea5e9",
+    "tickers": [
+      "F",
+      "GM",
+      "STLA",
+      "TM",
+      "HMC",
+      "RIVN",
+      "LCID",
+      "TSLA"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 0.22,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": 0.28,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 0.81,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 0.74,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": -1.05,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -0.08,
+        "n": 1
+      }
+    }
+  },
+  "metals": {
+    "label": "Steel & aluminum",
+    "color": "#facc15",
+    "tickers": [
+      "CLF",
+      "NUE",
+      "STLD",
+      "AA",
+      "CENX"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": 0.55,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.29,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 1.42,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": -0.96,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 2.01,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 1.11,
+        "n": 1
+      }
+    }
+  },
+  "clean_energy": {
+    "label": "Clean energy (Trump-hostile)",
+    "color": "#22c55e",
+    "tickers": [
+      "ICLN",
+      "TAN",
+      "FSLR",
+      "ENPH",
+      "RUN",
+      "ARRY",
+      "CSIQ",
+      "SEDG",
+      "PLUG",
+      "FCEL"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -0.13,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -1.19,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 1.96,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 1.33,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": -5.06,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 1.62,
+        "n": 1
+      }
+    }
+  },
+  "private_prisons": {
+    "label": "Private prisons (immigration)",
+    "color": "#7c3aed",
+    "tickers": [
+      "GEO",
+      "CXW"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -1.4,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": 0.15,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": -0.57,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": -0.56,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 7.25,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -1.95,
+        "n": 1
+      }
+    }
+  },
+  "rate_sensitive": {
+    "label": "Rate-sensitive assets",
+    "color": "#06b6d4",
+    "tickers": [
+      "TLT",
+      "IEF",
+      "GLD",
+      "GDX",
+      "SLV",
+      "UUP"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -1.92,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.58,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": -1.07,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": -0.6,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": -0.56,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 1.34,
+        "n": 1
+      }
+    }
+  },
+  "homebuilders": {
+    "label": "Homebuilders (rate-sensitive)",
+    "color": "#8b5cf6",
+    "tickers": [
+      "DHI",
+      "LEN",
+      "PHM",
+      "NVR",
+      "TOL",
+      "XHB",
+      "ITB"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -1.09,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.25,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 0.18,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": -0.31,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": -0.53,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -0.75,
+        "n": 1
+      }
+    }
+  },
+  "high_vol_quantum": {
+    "label": "Quantum / AI / Space (top-50 vol)",
+    "color": "#ec4899",
+    "tickers": [
+      "RGTI",
+      "QBTS",
+      "IONQ",
+      "SOUN",
+      "ASTS",
+      "RKLB",
+      "AUR"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -0.62,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.9,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 0.88,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 3.44,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 2.98,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 1.26,
+        "n": 1
+      }
+    }
+  },
+  "high_vol_bio": {
+    "label": "Biotech (top-50 vol)",
+    "color": "#84cc16",
+    "tickers": [
+      "SMMT",
+      "VKTX",
+      "NKTR",
+      "EDIT",
+      "NTLA",
+      "SRPT",
+      "IOVA",
+      "NVAX",
+      "CORT",
+      "CRSP",
+      "BEAM"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -0.65,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": 0.06,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": -0.68,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 0.63,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 0.15,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 3.19,
+        "n": 1
+      }
+    }
+  },
+  "high_vol_meme": {
+    "label": "Meme / sentiment (top-50 vol)",
+    "color": "#fb7185",
+    "tickers": [
+      "GME",
+      "BYND",
+      "OPEN",
+      "HIMS",
+      "FUBO",
+      "PTON",
+      "UPST",
+      "AFRM"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -0.57,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": -0.01,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 0.02,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 1.14,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": 0.43,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": -0.42,
+        "n": 1
+      }
+    }
+  },
+  "cannabis": {
+    "label": "Cannabis",
+    "color": "#65a30d",
+    "tickers": [
+      "TLRY",
+      "CGC",
+      "ACB",
+      "SNDL"
+    ],
+    "by_category": {
+      "tariff": {
+        "mean_AR": -1.23,
+        "n": 15
+      },
+      "truth_social": {
+        "mean_AR": 0.91,
+        "n": 12
+      },
+      "powell": {
+        "mean_AR": 1.0,
+        "n": 6
+      },
+      "fomc": {
+        "mean_AR": 0.17,
+        "n": 4
+      },
+      "political": {
+        "mean_AR": -2.54,
+        "n": 8
+      },
+      "legal": {
+        "mean_AR": 0.7,
+        "n": 1
+      }
+    }
+  }
+}

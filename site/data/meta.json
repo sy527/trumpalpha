@@ -1,0 +1,17 @@
+{
+  "built_at": "2026-06-01T11:23:02.759975Z",
+  "window_start": "2023-12-01",
+  "window_end": "2026-06-01",
+  "n_events": 58,
+  "n_signed_events": 46,
+  "n_stocks": 134,
+  "benchmark": "SPY",
+  "event_counts_by_category": {
+    "fomc": 12,
+    "legal": 3,
+    "political": 10,
+    "powell": 6,
+    "tariff": 15,
+    "truth_social": 12
+  }
+}

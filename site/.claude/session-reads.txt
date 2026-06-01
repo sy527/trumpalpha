@@ -1,0 +1,4 @@
+/tmp/site_index.png
+/tmp/site_cat.png
+/tmp/site_stk.html.png
+/tmp/site_evt.png

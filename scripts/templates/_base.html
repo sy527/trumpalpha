@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <meta name="description" content="Event-study tracker: which stocks react to Trump tariffs, Truth Social posts, Powell attacks, and FOMC decisions. Free, open methodology, t-stats included.">
+  <link rel="stylesheet" href="assets/styles.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <div class="brand"><span class="dot">●</span> trumpalpha</div>
+      <nav class="main">
+        <a href="index.html"        class="{% if page == 'home' %}active{% endif %}">Overview</a>
+        <a href="categories.html"   class="{% if page == 'categories' %}active{% endif %}">Categories</a>
+        <a href="stocks.html"       class="{% if page == 'stocks' %}active{% endif %}">Stocks</a>
+        <a href="events.html"       class="{% if page == 'events' %}active{% endif %}">Events</a>
+        <a href="methodology.html"  class="{% if page == 'methodology' %}active{% endif %}">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block main %}{% endblock %}
+
+    <div class="disclaimer">
+      <strong>Not investment advice.</strong> This site is a research / event-study tool.
+      Past correlations between Trump events and stock prices do not imply future returns.
+      Methodology: signed abnormal returns vs SPY on the trading day following each event.
+      Data: Yahoo Finance via yfinance. Last built {{ meta.built_at[:16].replace('T', ' ') }} UTC.
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      Window: {{ meta.window_start }} → {{ meta.window_end }} ·
+      {{ meta.n_events }} events ·
+      {{ meta.n_stocks }} stocks ·
+      benchmark <strong>{{ meta.benchmark }}</strong>
+    </div>
+    <div style="margin-top: 6px;">
+      <a href="https://github.com/" target="_blank">source</a> ·
+      <a href="data/events.json" target="_blank">events.json</a> ·
+      <a href="data/stocks.json" target="_blank">stocks.json</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="assets/plotly-theme.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

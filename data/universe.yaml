@@ -1,0 +1,105 @@
+# Stock universe. The 'theme' field is used purely for display grouping;
+# all statistical conclusions are derived from price data, not from these labels.
+
+benchmark: SPY
+
+themes:
+  trump_media:
+    label: "Trump Media"
+    color: "#a855f7"
+    tickers: [DJT]
+
+  oil_services:
+    label: "Oil services / drillers"
+    color: "#f59e0b"
+    tickers: [HAL, SLB, PSX, DVN, EOG, OXY, COP, XOM, CVX]
+
+  regional_banks:
+    label: "Regional banks (deregulation)"
+    color: "#10b981"
+    tickers: [KEY, ZION, RF, FITB, CMA, KRE]
+
+  big_banks:
+    label: "Big banks"
+    color: "#059669"
+    tickers: [JPM, BAC, WFC, C, GS, MS]
+
+  crypto:
+    label: "Crypto miners & proxies"
+    color: "#f97316"
+    tickers: [COIN, MSTR, MARA, RIOT, CLSK, HUT, BITF, IBIT, HOOD]
+
+  defense:
+    label: "Defense contractors"
+    color: "#64748b"
+    tickers: [LMT, RTX, NOC, GD, HII, LHX]
+
+  semis:
+    label: "Semiconductors (China supply chain)"
+    color: "#3b82f6"
+    tickers: [NVDA, AMD, INTC, QCOM, MU, AVGO, TSM, ASML, SMCI]
+
+  china_adr:
+    label: "China ADRs"
+    color: "#ef4444"
+    tickers: [BABA, JD, PDD, BIDU, NIO, XPEV, LI, BILI]
+
+  retail_tariff:
+    label: "Retail (China-tariff exposed)"
+    color: "#dc2626"
+    tickers: [WMT, TGT, COST, DG, DLTR, BBY, NKE, LULU]
+
+  auto:
+    label: "Auto (USMCA exposed)"
+    color: "#0ea5e9"
+    tickers: [F, GM, STLA, TM, HMC, RIVN, LCID, TSLA]
+
+  metals:
+    label: "Steel & aluminum"
+    color: "#facc15"
+    tickers: [CLF, NUE, STLD, AA, CENX]
+
+  clean_energy:
+    label: "Clean energy (Trump-hostile)"
+    color: "#22c55e"
+    tickers: [ICLN, TAN, FSLR, ENPH, RUN, ARRY, CSIQ, SEDG, PLUG, FCEL]
+
+  private_prisons:
+    label: "Private prisons (immigration)"
+    color: "#7c3aed"
+    tickers: [GEO, CXW]
+
+  rate_sensitive:
+    label: "Rate-sensitive assets"
+    color: "#06b6d4"
+    tickers: [TLT, IEF, GLD, GDX, SLV, UUP]
+
+  homebuilders:
+    label: "Homebuilders (rate-sensitive)"
+    color: "#8b5cf6"
+    tickers: [DHI, LEN, PHM, NVR, TOL, XHB, ITB]
+
+  high_vol_quantum:
+    label: "Quantum / AI / Space (top-50 vol)"
+    color: "#ec4899"
+    tickers: [RGTI, QBTS, IONQ, SOUN, ASTS, RKLB, AUR]
+
+  high_vol_bio:
+    label: "Biotech (top-50 vol)"
+    color: "#84cc16"
+    tickers: [SMMT, VKTX, NKTR, EDIT, NTLA, SRPT, IOVA, NVAX, CORT, CRSP, BEAM]
+
+  high_vol_meme:
+    label: "Meme / sentiment (top-50 vol)"
+    color: "#fb7185"
+    tickers: [GME, BYND, OPEN, HIMS, FUBO, PTON, UPST, AFRM]
+
+  cannabis:
+    label: "Cannabis"
+    color: "#65a30d"
+    tickers: [TLRY, CGC, ACB, SNDL]
+
+  benchmarks:
+    label: "Benchmarks"
+    color: "#475569"
+    tickers: [SPY, QQQ, IWM, ARKK, TQQQ, XLF]
