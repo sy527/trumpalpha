@@ -273,7 +273,7 @@ def main():
     headline = (prices[headline_tix] / prices[headline_tix].iloc[0] * 100).round(2)
     headline_out = {
         "dates": [d.strftime("%Y-%m-%d") for d in headline.index],
-        "series": {c: headline[c].fillna(method="ffill").tolist() for c in headline.columns},
+        "series": {c: headline[c].ffill().tolist() for c in headline.columns},
     }
     (SITE_DATA / "prices.json").write_text(json.dumps(headline_out, separators=(",", ":")))
 
